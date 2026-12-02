@@ -28,6 +28,7 @@ import { useNotifications } from './hooks/useNotifications';
 import { ScreenSaver } from './components/ScreenSaver';
 import { useAlarmState } from './hooks/useAlarmState';
 import { GroceryView } from './components/GroceryView';
+import { RemindersPanel } from './components/RemindersPanel';
 import { OmniAdd } from './components/OmniAdd';
 import { CalendarSidebar } from './components/CalendarSidebar';
 import { Timer } from './components/Timer';
@@ -882,13 +883,16 @@ export function App() {
             hideLocalLists={settings.hideLocalLists}
           />
         ) : activeView === 'tasks' ? (
-          <GroceryView
-            defaultListId={settings.defaultTaskList || undefined}
-            mode="tasks"
-            groceryListIds={settings.groceryListIds}
-            taskListIds={settings.taskListIds}
-            hideLocalLists={settings.hideLocalLists}
-          />
+          <div className={`tasks-split${settings.reminderListEntity ? ' tasks-split--two' : ''}`}>
+            <GroceryView
+              defaultListId={settings.defaultTaskList || undefined}
+              mode="tasks"
+              groceryListIds={settings.groceryListIds}
+              taskListIds={settings.taskListIds}
+              hideLocalLists={settings.hideLocalLists}
+            />
+            {settings.reminderListEntity && <RemindersPanel entityId={settings.reminderListEntity} />}
+          </div>
         ) : activeView === 'cameras' ? (
           <CamerasView
             cameraIds={settings.cameraIds}

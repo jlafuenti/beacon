@@ -1,3 +1,9 @@
+# [1.40.0-lafuenti.23](https://github.com/jlafuenti/beacon/tree/lafuenti) (2026-12-02)
+
+### Features
+
+* **tasks:** the To Do tab can show open timed voice reminders in its right half, with due time and person. Ticking one sends `REMINDER_DONE__<uid>` as a `mobile_app_notification_action` event, the same as the phone's Done button. Off until the settings-file key `reminderListEntity` names a to-do list
+
 # [1.40.0-lafuenti.22](https://github.com/jlafuenti/beacon/tree/lafuenti) (2026-11-26)
 
 ### Features

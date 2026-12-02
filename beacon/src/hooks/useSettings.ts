@@ -51,6 +51,8 @@ export interface BeaconSettings {
   defaultTaskList: string;
   /** Hide Beacon's built-in local To-Do and Shopping lists. */
   hideLocalLists: boolean;
+  /** HA to-do list of timed voice reminders, shown beside the To Do list ('' = off, Lafuenti fork). */
+  reminderListEntity: string;
   shoppingEntity: string;
   musicDefaultPlayer: string;
   /** media_player entities offered in the Music view (empty = every player). */
@@ -171,6 +173,7 @@ function buildDefaults(): BeaconSettings {
     taskListIds: [],
     defaultTaskList: '',
     hideLocalLists: false,
+    reminderListEntity: '',
     shoppingEntity: '',
     musicDefaultPlayer: '',
     musicPlayerIds: [],
