@@ -1,3 +1,9 @@
+# [1.40.0-lafuenti.24](https://github.com/jlafuenti/beacon/tree/lafuenti) (2026-12-04)
+
+### Features
+
+* **sidebar:** the Alarm, Timers, Chores and Music icons take a colour from the house's state. Alarm: red when armed, arming or pending, flashing red when triggered, green when disarmed. Timers: an orange glow pulsing every 2 s while any timer runs, steady orange when only paused ones remain, a fast pulse while a Kiosk alarm rings. Chores: coral when the Chores tab shows an overdue chore, yellow when one is due, teal when nothing is. Music: purple while a listed speaker plays. Voice timers come from the Timers bridge's cache, asked at most every `navStateVoiceTimerSeconds` (30 s, never under 15); everything else uses data the app already reads. No pulse under `prefers-reduced-motion`. Off with Settings → General → Sidebar state colours (`navStateColors`)
+
 # [1.40.0-lafuenti.23](https://github.com/jlafuenti/beacon/tree/lafuenti) (2026-12-02)
 
 ### Features

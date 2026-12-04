@@ -549,6 +549,8 @@ export const ja: Record<TranslationKey, string> = {
   'settings.general.sidebarTabsTitle': 'Sidebar Tabs',
   'settings.general.sidebarTabsDesc': 'Reorder the sidebar and hide tabs you do not use. Keyboard digits 1-9 follow this order.',
   'settings.general.sidebarTabHidden': 'Hidden',
+  'settings.general.navStateColorsLabel': 'Sidebar state colours',
+  'settings.general.navStateColorsSublabel': 'Tint the Alarm (armed red, disarmed green), Timers (orange, pulsing while one runs), Chores (coral overdue, yellow due, teal done) and Music (purple while playing) icons',
   'settings.general.moveUp': 'Move {name} up',
   'settings.general.moveDown': 'Move {name} down',
   'settings.calendar.railLabel': 'Week View Rail',

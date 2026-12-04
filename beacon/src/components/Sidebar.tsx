@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import beaconIcon from '../assets/beacon-app-icon.svg';
 import { useTranslation, type TranslationKey } from '../i18n';
+import type { NavIndicator, NavStates } from '../utils/navState';
 
 export type SidebarView = 'dashboard' | 'calendar' | 'chores' | 'grocery' | 'tasks' | 'leaderboard' | 'music' | 'photos' | 'timer' | 'weather' | 'cameras' | 'housetimers' | 'alarm' | 'settings';
 
@@ -30,6 +31,14 @@ interface SidebarProps {
   navOrder?: SidebarView[];
   /** Tabs removed from the nav. */
   hiddenViews?: SidebarView[];
+  /** State colours for some icons (Lafuenti fork, Settings → Display → Sidebar state colours). */
+  navStates?: NavStates;
+}
+
+/** Extra classes for a nav icon that carries a state colour. */
+export function navStateClass(indicator: NavIndicator | undefined): string {
+  if (!indicator) return '';
+  return ` sidebar-icon--state sidebar-icon--tone-${indicator.tone} sidebar-icon--motion-${indicator.motion}`;
 }
 
 const ICON_SIZE = 24;
@@ -100,6 +109,7 @@ export function Sidebar({
   position = 'left',
   navOrder,
   hiddenViews,
+  navStates,
 }: SidebarProps) {
   const { t } = useTranslation();
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
@@ -128,18 +138,23 @@ export function Sidebar({
 
         {/* Main nav icons */}
         <div className="sidebar-nav-group">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`sidebar-icon ${activeView === item.id ? 'sidebar-icon--active' : ''}`}
-              onClick={() => onChangeView(item.id)}
-              title={t(item.labelKey)}
-              aria-label={t(item.labelKey)}
-            >
-              {item.icon}
-            </button>
-          ))}
+          {navItems.map((item) => {
+            const indicator = navStates?.[item.id as keyof NavStates];
+            const label = indicator ? `${t(item.labelKey)} (${indicator.reason})` : t(item.labelKey);
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`sidebar-icon ${activeView === item.id ? 'sidebar-icon--active' : ''}${navStateClass(indicator)}`}
+                onClick={() => onChangeView(item.id)}
+                title={label}
+                aria-label={label}
+                data-nav-state={indicator ? `${indicator.tone}-${indicator.motion}` : undefined}
+              >
+                {item.icon}
+              </button>
+            );
+          })}
         </div>
 
         {/* Divider */}

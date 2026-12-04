@@ -325,6 +325,61 @@ a:focus:not(:focus-visible) {
   border-radius: 0 3px 3px 0;
 }
 
+/* --- Sidebar state colours (Lafuenti fork) ---
+   Alarm, Timers, Chores and Music take a tint from the house's state
+   (utils/navState.ts). Off with Settings -> Display -> Sidebar state colours. */
+.sidebar-icon--tone-red    { --nav-state: #f87171; }
+.sidebar-icon--tone-green  { --nav-state: #4ade80; }
+.sidebar-icon--tone-orange { --nav-state: #fb923c; }
+.sidebar-icon--tone-coral  { --nav-state: #fb7185; }
+.sidebar-icon--tone-yellow { --nav-state: #facc15; }
+.sidebar-icon--tone-teal   { --nav-state: #2dd4bf; }
+.sidebar-icon--tone-purple { --nav-state: #a78bfa; }
+
+/* Darker shades keep the icon readable on light themes */
+[data-theme="light"] .sidebar-icon--tone-red    { --nav-state: #dc2626; }
+[data-theme="light"] .sidebar-icon--tone-green  { --nav-state: #16a34a; }
+[data-theme="light"] .sidebar-icon--tone-orange { --nav-state: #ea580c; }
+[data-theme="light"] .sidebar-icon--tone-coral  { --nav-state: #e11d48; }
+[data-theme="light"] .sidebar-icon--tone-yellow { --nav-state: #ca8a04; }
+[data-theme="light"] .sidebar-icon--tone-teal   { --nav-state: #0d9488; }
+[data-theme="light"] .sidebar-icon--tone-purple { --nav-state: #7c3aed; }
+
+.sidebar-icon--state,
+.sidebar-icon--state:hover {
+  color: var(--nav-state);
+  background: color-mix(in srgb, var(--nav-state) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nav-state) 30%, transparent);
+}
+
+.sidebar-icon--state.sidebar-icon--active {
+  background: color-mix(in srgb, var(--nav-state) 24%, transparent);
+}
+
+@keyframes nav-state-glow {
+  0%, 100% {
+    background-color: color-mix(in srgb, var(--nav-state) 10%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nav-state) 25%, transparent),
+      0 0 0 0 color-mix(in srgb, var(--nav-state) 0%, transparent);
+  }
+  50% {
+    background-color: color-mix(in srgb, var(--nav-state) 30%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nav-state) 55%, transparent),
+      0 0 14px 2px color-mix(in srgb, var(--nav-state) 45%, transparent);
+  }
+}
+
+.sidebar-icon--motion-pulse { animation: nav-state-glow 2s ease-in-out infinite; }
+.sidebar-icon--motion-fast  { animation: nav-state-glow 0.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-icon--motion-pulse,
+  .sidebar-icon--motion-fast {
+    animation: none;
+    background: color-mix(in srgb, var(--nav-state) 22%, transparent);
+  }
+}
+
 /* --- Filter Bar (above calendar) --- */
 .filter-bar {
   padding: 8px 16px 0;
