@@ -108,6 +108,8 @@ export function useGrocyChores(members: FamilyMember[], options: UseGrocyChoresO
   const [openItems, setOpenItems] = useState<Record<string, TodoItem[]>>({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** True once a refresh has succeeded (the sidebar's chore colour waits for it). */
+  const [loaded, setLoaded] = useState(false);
 
   const refresh = useCallback(async () => {
     if (!enabled || !hasToken() || !sensorEntity) return;
@@ -131,6 +133,7 @@ export function useGrocyChores(members: FamilyMember[], options: UseGrocyChoresO
       }));
       setOpenItems(next);
       setError(null);
+      setLoaded(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'failed');
     } finally {
@@ -216,5 +219,5 @@ export function useGrocyChores(members: FamilyMember[], options: UseGrocyChoresO
     setTimeout(refresh, 15_000);
   }, [options.listsByMember, refresh]);
 
-  return { byMember, loading, error, refresh, completeChore };
+  return { byMember, loading, loaded, error, refresh, completeChore };
 }

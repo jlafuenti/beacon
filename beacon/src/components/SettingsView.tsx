@@ -593,6 +593,16 @@ export function SettingsView({
       <h2 className="settings-section-title" style={{ marginTop: 32 }}>{t('settings.general.sidebarTabsTitle')}</h2>
       <p className="settings-section-desc">{t('settings.general.sidebarTabsDesc')}</p>
       <div className="settings-group">
+        <div className="settings-row">
+          <div>
+            <div className="settings-row-label">{t('settings.general.navStateColorsLabel')}</div>
+            <div className="settings-row-sublabel">{t('settings.general.navStateColorsSublabel')}</div>
+          </div>
+          <Toggle
+            checked={settings.navStateColors}
+            onChange={(v) => onUpdateSettings({ navStateColors: v })}
+          />
+        </div>
         {(() => {
           const order = resolveNavOrder(settings.navOrder);
           const byId = new Map(SIDEBAR_NAV_ITEMS.map((item) => [item.id, item]));

@@ -27,6 +27,7 @@ import { useMusic } from './hooks/useMusic';
 import { useNotifications } from './hooks/useNotifications';
 import { ScreenSaver } from './components/ScreenSaver';
 import { useAlarmState } from './hooks/useAlarmState';
+import { useNavStates } from './hooks/useNavStates';
 import { GroceryView } from './components/GroceryView';
 import { RemindersPanel } from './components/RemindersPanel';
 import { OmniAdd } from './components/OmniAdd';
@@ -215,6 +216,22 @@ export function App() {
   const alarmHoldRef = useRef(false);
   alarmHoldRef.current = alarmHold;
   const alarmReturnViewRef = useRef<SidebarView | null>(null);
+
+  // Sidebar state colours (Lafuenti fork): alarm, timers, chores, music.
+  const navStates = useNavStates({
+    enabled: settings.navStateColors && !settings.kioskMode,
+    hiddenViews: settings.hiddenViews,
+    alarmState,
+    players: music.players,
+    members,
+    grocyChoresEnabled: settings.grocyChoresEnabled,
+    grocyChoresSensor: settings.grocyChoresSensor,
+    grocyChoreLists: settings.grocyChoreLists,
+    tummyTimers: settings.tummyTimers,
+    kioskAlarmDevices: settings.kioskAlarmDevices,
+    voiceTimersEnabled: settings.timersVoiceEnabled,
+    voicePollSeconds: settings.navStateVoiceTimerSeconds,
+  });
 
   // Sidebar tabs the user kept, in their order (Settings → General → Sidebar tabs).
   const visibleNav = useMemo(
@@ -795,6 +812,7 @@ export function App() {
           position={sidebarPos}
           navOrder={settings.navOrder}
           hiddenViews={settings.hiddenViews}
+          navStates={navStates}
         />
       )}
 

@@ -22,6 +22,10 @@ export interface BeaconSettings {
   navOrder: SidebarView[];
   /** Sidebar tabs removed from the nav (and from the digit shortcuts). */
   hiddenViews: SidebarView[];
+  /** Tint the Alarm, Timers, Chores and Music icons by the house's state (Lafuenti fork). */
+  navStateColors: boolean;
+  /** How often the sidebar asks the Timers bridge for Assist voice timers, in seconds (min 15, 0 = never). */
+  navStateVoiceTimerSeconds: number;
 
   // Appearance
   themeId: string;
@@ -150,6 +154,8 @@ function buildDefaults(): BeaconSettings {
     locale: 'en-US',
     navOrder: [],
     hiddenViews: [],
+    navStateColors: true,
+    navStateVoiceTimerSeconds: 30,
 
     themeId: config.theme,
     autoDarkMode: config.auto_dark_mode,
