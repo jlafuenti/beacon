@@ -1,3 +1,9 @@
+# [1.40.0-lafuenti.25](https://github.com/jlafuenti/beacon/tree/lafuenti) (2026-12-19)
+
+### Bug Fixes
+
+* **dashboard, calendar:** both move to the new day at midnight without a page reload. The Dashboard's day and the calendar's week were set once when the page loaded, so a wall display fell days behind. Whatever day or week was left open, they return to today; a page that was frozen overnight catches up when it becomes visible
+
 # [1.40.0-lafuenti.24](https://github.com/jlafuenti/beacon/tree/lafuenti) (2026-12-04)
 
 ### Features

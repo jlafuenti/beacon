@@ -13,6 +13,7 @@ import { EventModal, EventFormData } from './components/EventModal';
 import { FamilyFilter } from './components/FamilyFilter';
 import { SettingsView } from './components/SettingsView';
 import { useSettings } from './hooks/useSettings';
+import { useToday } from './hooks/useToday';
 import { ChoresView } from './components/ChoresView';
 import { Leaderboard } from './components/Leaderboard';
 import { Sidebar, SidebarView, resolveVisibleNav } from './components/Sidebar';
@@ -290,6 +291,13 @@ export function App() {
 
   // Day currently selected on the Dashboard's day view
   const [dashboardDate, setDashboardDate] = useState<Date>(() => startOfDay(new Date()));
+
+  // Lafuenti fork: at midnight the Dashboard returns to today, whichever day it
+  // was left on. WeekCalendar does the same for its week.
+  const today = useToday();
+  useEffect(() => {
+    setDashboardDate((prev) => (prev.getTime() === today.getTime() ? prev : today));
+  }, [today]);
 
   // Helper: refetch events for a given week, with one extra day on either side
   // so multi-day events that bleed in/out of the visible week still render.
