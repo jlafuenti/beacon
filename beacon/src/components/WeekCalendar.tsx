@@ -15,6 +15,7 @@ import { computeOverlapLayout, type OverlapLayout } from '../utils/overlap-layou
 import { EventBlock } from './EventBlock';
 import { EventDetailsPopover } from './EventDetailsPopover';
 import { useWeatherForecast } from '../hooks/useWeatherForecast';
+import { useToday } from '../hooks/useToday';
 import { weatherIcon } from '../types/weather-icons';
 import { useTranslation } from '../i18n';
 
@@ -79,7 +80,7 @@ export function WeekCalendar({ events, hiddenCalendars, onEventClick, onSlotClic
     try { await onResync(); } catch (err) { console.error('Calendar resync failed:', err); }
     finally { setResyncing(false); }
   };
-  const today = new Date();
+  const today = useToday();
   const todayWeekStart = startOfWeek(today, { weekStartsOn });
   const scrollRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
@@ -91,7 +92,7 @@ export function WeekCalendar({ events, hiddenCalendars, onEventClick, onSlotClic
   const weekStart = useMemo(
     () => startOfWeek(addWeeks(today, weekOffset), { weekStartsOn }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [weekOffset, weekStartsOn],
+    [today, weekOffset, weekStartsOn],
   );
 
   // Notify parent so it can refetch events for the visible week if needed
@@ -117,6 +118,16 @@ export function WeekCalendar({ events, hiddenCalendars, onEventClick, onSlotClic
   useEffect(() => {
     if (weekOffset !== 0) setMobileGroupIndex(0);
   }, [weekOffset]);
+
+  // At midnight, return to the week (and mobile day-group) holding the new day
+  // (Lafuenti fork). Skipped on mount, where the state already starts there.
+  const shownDayRef = useRef(today);
+  useEffect(() => {
+    if (shownDayRef.current === today) return;
+    shownDayRef.current = today;
+    setWeekOffset(0);
+    setMobileGroupIndex(initialGroup);
+  }, [today, initialGroup]);
 
   // Swipe state
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -293,7 +304,7 @@ export function WeekCalendar({ events, hiddenCalendars, onEventClick, onSlotClic
   // Scroll to current hour on mount
   useEffect(() => {
     if (scrollRef.current) {
-      const currentHour = getHours(today);
+      const currentHour = getHours(new Date());
       const scrollToHour = Math.max(currentHour - 1, START_HOUR);
       const hourHeight = 72; // matches --hour-height
       scrollRef.current.scrollTop = (scrollToHour - START_HOUR) * hourHeight;

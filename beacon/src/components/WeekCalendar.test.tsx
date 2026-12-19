@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { format } from 'date-fns';
 import { WeekCalendar } from './WeekCalendar';
 
@@ -62,5 +62,43 @@ describe('WeekCalendar weekStartsOn', () => {
 
     rerenderWith(1);
     expect(lastReportedDay(onVisibleWeekChange)).toBe('2026-09-21');
+  });
+});
+
+describe('WeekCalendar day rollover', () => {
+  beforeEach(() => {
+    window.matchMedia = vi.fn().mockReturnValue({
+      matches: false,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }) as unknown as typeof window.matchMedia;
+    vi.useFakeTimers();
+    // Saturday night, the last minutes of a Sunday-start week.
+    vi.setSystemTime(new Date('2026-12-19T23:58:00'));
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('opens scrolled to the current hour', () => {
+    vi.setSystemTime(new Date('2026-12-19T15:00:00'));
+    const { container } = renderCalendar(0);
+    const scrolled = [...container.querySelectorAll('*')].map((el) => el.scrollTop);
+    expect(Math.max(...scrolled)).toBeGreaterThan(0);
+  });
+
+  it('moves to the new week at midnight without a reload', () => {
+    const { onVisibleWeekChange } = renderCalendar(0);
+    expect(lastReportedDay(onVisibleWeekChange)).toBe('2026-12-13');
+    act(() => { vi.advanceTimersByTime(3 * 60_000); });
+    expect(lastReportedDay(onVisibleWeekChange)).toBe('2026-12-20');
+  });
+
+  it('returns to the current week at midnight when left on another week', () => {
+    const { onVisibleWeekChange } = renderCalendar(0);
+    fireEvent.click(screen.getByText('+4w'));
+    expect(lastReportedDay(onVisibleWeekChange)).toBe('2027-01-10');
+    act(() => { vi.advanceTimersByTime(3 * 60_000); });
+    expect(lastReportedDay(onVisibleWeekChange)).toBe('2026-12-20');
   });
 });
