@@ -17,6 +17,7 @@ export interface MediaPlayer {
   device_class?: string;
   volume_level?: number;
   is_volume_muted?: boolean;
+  shuffle?: boolean;
 }
 
 export interface Playlist {
