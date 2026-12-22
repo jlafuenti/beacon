@@ -494,6 +494,12 @@ export const en = {
   // ---- music view ----
   'music.noPlayers': 'No Media Players',
   'music.noPlayersDesc': 'Connect a media player in Home Assistant to control music from here.',
+  'music.playlists': 'Playlists',
+  'music.speakers': 'Speakers',
+  'music.shuffle': 'Shuffle',
+  'music.playlistsLoading': 'Loading playlists…',
+  'music.noPlaylists': 'No playlists found',
+  'music.refresh': 'Refresh playlists',
   'music.selectPlayer': 'Select Player',
   'music.nowPlaying': 'Now Playing',
   'music.volume': 'Volume',

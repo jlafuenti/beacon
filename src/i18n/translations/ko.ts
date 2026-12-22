@@ -480,6 +480,12 @@ export const ko: Record<TranslationKey, string> = {
   // ---- music view ----
   'music.noPlayers': '미디어 플레이어 없음',
   'music.noPlayersDesc': 'Home Assistant에서 미디어 플레이어를 연결하여 여기에서 음악을 제어하세요.',
+  'music.playlists': 'Playlists',
+  'music.speakers': 'Speakers',
+  'music.shuffle': 'Shuffle',
+  'music.playlistsLoading': 'Loading playlists…',
+  'music.noPlaylists': 'No playlists found',
+  'music.refresh': 'Refresh playlists',
   'music.selectPlayer': '플레이어 선택',
   'music.nowPlaying': '재생 중',
   'music.volume': '볼륨',

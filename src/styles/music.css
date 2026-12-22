@@ -425,6 +425,225 @@
   border: none;
 }
 
+/* ============================================================
+   Music Assistant browse layout (Lafuenti fork)
+   Speaker chips + shuffle on top, now-playing beside a playlist grid.
+   ============================================================ */
+.music-view--browse {
+  max-width: none;
+  align-items: stretch;
+  padding: 24px 32px;
+  gap: 20px;
+}
+
+.music-browse-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.music-speaker-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.music-speaker-chip {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 2px solid transparent;
+  transition: all var(--transition);
+}
+
+.music-speaker-chip:hover {
+  background: var(--border);
+}
+
+.music-speaker-chip--on {
+  background: color-mix(in srgb, var(--color-blue-full) 18%, transparent);
+  border-color: var(--color-blue-full);
+  color: var(--color-blue-full);
+}
+
+.music-shuffle-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 2px solid transparent;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+
+.music-shuffle-toggle:hover:not(:disabled) {
+  background: var(--border);
+}
+
+.music-shuffle-toggle--on {
+  background: color-mix(in srgb, var(--color-green-full) 18%, transparent);
+  border-color: var(--color-green-full);
+  color: var(--color-green-full);
+}
+
+.music-shuffle-toggle:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.music-browse-body {
+  display: flex;
+  gap: 32px;
+  flex: 1;
+  min-height: 0;
+}
+
+.music-nowplaying-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 320px;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+/* The reused now-playing pieces are a touch smaller in the two-column layout. */
+.music-view--browse .music-art-container {
+  width: 240px;
+  height: 240px;
+  margin-bottom: 20px;
+}
+
+.music-playlist-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.music-playlist-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.music-playlist-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.music-playlist-refresh {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  transition: all var(--transition);
+}
+
+.music-playlist-refresh:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.music-playlist-state {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 24px 0;
+}
+
+.music-playlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+  overflow-y: auto;
+  padding-bottom: 8px;
+  align-content: start;
+}
+
+.music-playlist-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  transition: transform var(--transition);
+}
+
+.music-playlist-tile:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.music-playlist-tile:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.music-playlist-tile:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.music-playlist-art {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  background: var(--bg-hover);
+}
+
+.music-playlist-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.music-playlist-art--placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.music-playlist-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Stack the two columns on narrow screens. */
+@media (max-width: 768px) {
+  .music-browse-body {
+    flex-direction: column;
+  }
+
+  .music-nowplaying-panel {
+    width: 100%;
+  }
+}
+
 /* --- Responsive: Tablet < 768px --- */
 @media (max-width: 768px) {
   .music-view {

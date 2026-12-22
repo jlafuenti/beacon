@@ -480,6 +480,12 @@ export const it: Record<TranslationKey, string> = {
   // ---- music view ----
   'music.noPlayers': 'Nessun lettore multimediale',
   'music.noPlayersDesc': 'Collega un lettore multimediale in Home Assistant per controllare la musica da qui.',
+  'music.playlists': 'Playlists',
+  'music.speakers': 'Speakers',
+  'music.shuffle': 'Shuffle',
+  'music.playlistsLoading': 'Loading playlists…',
+  'music.noPlaylists': 'No playlists found',
+  'music.refresh': 'Refresh playlists',
   'music.selectPlayer': 'Seleziona lettore',
   'music.nowPlaying': 'In riproduzione',
   'music.volume': 'Volume',
