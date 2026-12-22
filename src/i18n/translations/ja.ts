@@ -480,6 +480,12 @@ export const ja: Record<TranslationKey, string> = {
   // ---- music view ----
   'music.noPlayers': 'メディアプレーヤーがありません',
   'music.noPlayersDesc': 'Home Assistantでメディアプレーヤーを接続して、ここから音楽を制御してください。',
+  'music.playlists': 'Playlists',
+  'music.speakers': 'Speakers',
+  'music.shuffle': 'Shuffle',
+  'music.playlistsLoading': 'Loading playlists…',
+  'music.noPlaylists': 'No playlists found',
+  'music.refresh': 'Refresh playlists',
   'music.selectPlayer': 'プレーヤーを選択',
   'music.nowPlaying': '再生中',
   'music.volume': '音量',
