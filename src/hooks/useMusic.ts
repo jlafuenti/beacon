@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
-import { MediaPlayer } from '../types/music';
+import { MediaPlayer, Playlist } from '../types/music';
 import { HomeAssistantClient } from '../api/homeassistant';
 import {
   getMediaPlayers,
@@ -9,7 +9,10 @@ import {
   next as apiNext,
   previous as apiPrevious,
   setVolume as apiSetVolume,
+  playPlaylist as apiPlayPlaylist,
+  setShuffle as apiSetShuffle,
 } from '../api/music';
+import { fetchPlaylists } from '../api/musicLibrary';
 
 interface UseMusicReturn {
   players: MediaPlayer[];
@@ -21,6 +24,19 @@ interface UseMusicReturn {
   setVolume: (level: number, entityId?: string) => Promise<void>;
   selectedPlayerId: string | null;
   selectPlayer: (entityId: string) => void;
+  /** Library playlists for the browse grid. */
+  playlists: Playlist[];
+  playlistsLoading: boolean;
+  refreshPlaylists: () => void;
+  /** Speakers chosen as the play/shuffle target (multi-select chips). */
+  selectedPlayerIds: string[];
+  toggleSpeaker: (entityId: string) => void;
+  /** True only when every selected speaker is currently shuffling. */
+  shuffleOn: boolean;
+  /** Play a playlist by name on the selected speakers. */
+  playPlaylist: (name: string) => Promise<void>;
+  /** Turn shuffle on/off on the selected speakers. */
+  setShuffle: (on: boolean) => Promise<void>;
 }
 
 export interface UseMusicOptions {
@@ -39,6 +55,12 @@ export function useMusic(
 ): UseMusicReturn {
   const [rawPlayers, setPlayers] = useState<MediaPlayer[]>([]);
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
+  const [selectedPlayerIds, setSelectedPlayerIds] = useState<string[]>(
+    options.defaultPlayer ? [options.defaultPlayer] : [],
+  );
+  const [playlists, setPlaylists] = useState<Playlist[]>([]);
+  const [playlistsLoading, setPlaylistsLoading] = useState(false);
+  const playlistsLoadedRef = useRef(false);
   const subscriptionRef = useRef<number | null>(null);
   const userPickedRef = useRef(false);
 
@@ -53,8 +75,14 @@ export function useMusic(
 
   const activePlayer =
     players.find((p) => p.state === 'playing') ||
+    players.find((p) => p.entity_id === selectedPlayerIds[0]) ||
     players.find((p) => p.entity_id === selectedPlayerId) ||
     null;
+
+  // True only when every selected speaker reports shuffle on.
+  const shuffleOn =
+    selectedPlayerIds.length > 0 &&
+    selectedPlayerIds.every((id) => players.find((p) => p.entity_id === id)?.shuffle === true);
 
   // Apply the default player once players are known, until the user picks one.
   useEffect(() => {
@@ -197,7 +225,49 @@ export function useMusic(
     setSelectedPlayerId(entityId);
   }, []);
 
+  const toggleSpeaker = useCallback((entityId: string) => {
+    setSelectedPlayerIds((prev) =>
+      prev.includes(entityId) ? prev.filter((x) => x !== entityId) : [...prev, entityId],
+    );
+  }, []);
+
+  // Load the playlist library (once per connection; refreshPlaylists re-runs it).
+  const loadPlaylists = useCallback(() => {
+    setPlaylistsLoading(true);
+    fetchPlaylists()
+      .then((pls) => setPlaylists(pls))
+      .finally(() => setPlaylistsLoading(false));
+  }, []);
+
+  useEffect(() => {
+    if (!connected || playlistsLoadedRef.current) return;
+    playlistsLoadedRef.current = true;
+    loadPlaylists();
+  }, [connected, loadPlaylists]);
+
+  const playPlaylist = useCallback(
+    async (name: string) => {
+      await apiPlayPlaylist(name, selectedPlayerIds);
+    },
+    [selectedPlayerIds],
+  );
+
+  const setShuffle = useCallback(
+    async (on: boolean) => {
+      await apiSetShuffle(selectedPlayerIds, on);
+    },
+    [selectedPlayerIds],
+  );
+
   return {
+    playlists,
+    playlistsLoading,
+    refreshPlaylists: loadPlaylists,
+    selectedPlayerIds,
+    toggleSpeaker,
+    shuffleOn,
+    playPlaylist,
+    setShuffle,
     players,
     activePlayer,
     play,
