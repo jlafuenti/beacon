@@ -19,6 +19,14 @@ export interface MediaPlayer {
   is_volume_muted?: boolean;
 }
 
+export interface Playlist {
+  /** Music Assistant library uri, e.g. library://playlist/51. */
+  uri: string;
+  name: string;
+  /** Cover-art URL, or null when the playlist has no art. */
+  image: string | null;
+}
+
 export interface QueueItem {
   title: string;
   artist: string;
