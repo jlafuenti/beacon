@@ -480,6 +480,12 @@ export const de: Record<TranslationKey, string> = {
   // ---- music view ----
   'music.noPlayers': 'Keine Mediaplayer',
   'music.noPlayersDesc': 'Verbinde einen Mediaplayer in Home Assistant, um hier Musik zu steuern.',
+  'music.playlists': 'Playlists',
+  'music.speakers': 'Speakers',
+  'music.shuffle': 'Shuffle',
+  'music.playlistsLoading': 'Loading playlists…',
+  'music.noPlaylists': 'No playlists found',
+  'music.refresh': 'Refresh playlists',
   'music.selectPlayer': 'Player auswählen',
   'music.nowPlaying': 'Läuft gerade',
   'music.volume': 'Lautstärke',

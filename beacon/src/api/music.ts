@@ -27,6 +27,7 @@ export function parseMediaPlayer(entity: {
     device_class: attrs.device_class as string | undefined,
     volume_level: attrs.volume_level as number | undefined,
     is_volume_muted: attrs.is_volume_muted as boolean | undefined,
+    shuffle: attrs.shuffle as boolean | undefined,
   };
 }
 
@@ -130,3 +131,28 @@ export const previous = (client: HomeAssistantClient | null, entityId: string) =
 
 export const setVolume = (client: HomeAssistantClient | null, entityId: string, level: number) =>
   callMedia(client, 'volume_set', entityId, { volume_level: Math.max(0, Math.min(1, level)) });
+
+/**
+ * Play a Music Assistant playlist by name on the given players, reusing the
+ * voice script `script.play_music_using_llm`. No-op when no players are given.
+ */
+export async function playPlaylist(name: string, playerIds: string[]): Promise<void> {
+  if (playerIds.length === 0) return;
+  await callHaService('script', 'play_music_using_llm', {
+    media_type: 'playlist',
+    media_id: name,
+    artist: '',
+    album: '',
+    media_description: name,
+    media_player: playerIds,
+  });
+}
+
+/**
+ * Turn shuffle on/off on the given players, reusing the voice script
+ * `script.shuffle_music`. No-op when no players are given.
+ */
+export async function setShuffle(playerIds: string[], shuffle: boolean): Promise<void> {
+  if (playerIds.length === 0) return;
+  await callHaService('script', 'shuffle_music', { media_player: playerIds, shuffle });
+}

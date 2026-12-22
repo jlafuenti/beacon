@@ -875,14 +875,26 @@ export function App() {
         ) : activeView === 'music' ? (
           <MusicView
             activePlayer={music.activePlayer}
-            players={music.players}
-            selectedPlayerId={music.selectedPlayerId}
             onPlay={music.play}
             onPause={music.pause}
             onNext={music.next}
             onPrevious={music.previous}
             onSetVolume={music.setVolume}
-            onSelectPlayer={music.selectPlayer}
+            speakers={settings.musicPlayerIds.map((id) => ({
+              entity_id: id,
+              name:
+                settings.musicPlayerNames[id] ||
+                music.players.find((p) => p.entity_id === id)?.friendly_name ||
+                id,
+              selected: music.selectedPlayerIds.includes(id),
+            }))}
+            onToggleSpeaker={music.toggleSpeaker}
+            shuffleOn={music.shuffleOn}
+            onSetShuffle={music.setShuffle}
+            playlists={music.playlists}
+            playlistsLoading={music.playlistsLoading}
+            onRefreshPlaylists={music.refreshPlaylists}
+            onPlayPlaylist={music.playPlaylist}
           />
         ) : activeView === 'settings' ? (
           <SettingsView

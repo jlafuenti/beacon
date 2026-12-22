@@ -1,3 +1,9 @@
+# [1.40.0-lafuenti.26](https://github.com/jlafuenti/beacon/tree/lafuenti) (2026-12-22)
+
+### Features
+
+* **music:** the Music tab can now browse and start playback. Pick one or more speakers (your configured Music Assistant players), pick a playlist from a live cover-art grid pulled from the Music Assistant library (`music_assistant.get_library`), and tap it to play on those speakers through `script.play_music_using_llm`. A shuffle toggle turns shuffle on/off on the selected speakers through `script.shuffle_music` and shows the real state read back from the players. Now-playing sits beside the grid; the default speaker is pre-selected and speakers reuse the existing Settings → Integrations → Music list
+
 # [1.40.0-lafuenti.25](https://github.com/jlafuenti/beacon/tree/lafuenti) (2026-12-19)
 
 ### Bug Fixes
