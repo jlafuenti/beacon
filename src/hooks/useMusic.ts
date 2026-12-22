@@ -63,6 +63,7 @@ export function useMusic(
   const playlistsLoadedRef = useRef(false);
   const subscriptionRef = useRef<number | null>(null);
   const userPickedRef = useRef(false);
+  const userToggledRef = useRef(false);
 
   // Stable key so a fresh array with the same ids does not resubscribe
   const allowKey = (options.playerIds ?? []).join(',');
@@ -226,10 +227,20 @@ export function useMusic(
   }, []);
 
   const toggleSpeaker = useCallback((entityId: string) => {
+    userToggledRef.current = true;
     setSelectedPlayerIds((prev) =>
       prev.includes(entityId) ? prev.filter((x) => x !== entityId) : [...prev, entityId],
     );
   }, []);
+
+  // Settings load async: pre-select the default speaker once it arrives, until
+  // the user picks their own. Without this, nothing is selected on first load
+  // and play/shuffle stay disabled.
+  useEffect(() => {
+    if (userToggledRef.current || !options.defaultPlayer) return;
+    const dp = options.defaultPlayer;
+    setSelectedPlayerIds((prev) => (prev.length === 0 ? [dp] : prev));
+  }, [options.defaultPlayer]);
 
   // Load the playlist library (once per connection; refreshPlaylists re-runs it).
   const loadPlaylists = useCallback(() => {

@@ -94,6 +94,37 @@ describe('useMusic — browse additions', () => {
     expect(musicApi.playPlaylist).toHaveBeenCalledWith('Cars', ['media_player.kitchen']);
   });
 
+  it('applies the default speaker once it arrives from async settings', async () => {
+    vi.mocked(musicApi.getMediaPlayers).mockResolvedValue([player('media_player.kitchen')]);
+    const { result, rerender } = renderHook(
+      ({ dp }: { dp: string }) =>
+        useMusic(getClient, true, { playerIds: ['media_player.kitchen'], defaultPlayer: dp }),
+      { initialProps: { dp: '' } },
+    );
+    expect(result.current.selectedPlayerIds).toEqual([]);
+    rerender({ dp: 'media_player.kitchen' });
+    await waitFor(() => expect(result.current.selectedPlayerIds).toEqual(['media_player.kitchen']));
+  });
+
+  it('does not override the user\'s selection when the default arrives later', async () => {
+    vi.mocked(musicApi.getMediaPlayers).mockResolvedValue([
+      player('media_player.kitchen'),
+      player('media_player.office'),
+    ]);
+    const { result, rerender } = renderHook(
+      ({ dp }: { dp: string }) =>
+        useMusic(getClient, true, {
+          playerIds: ['media_player.kitchen', 'media_player.office'],
+          defaultPlayer: dp,
+        }),
+      { initialProps: { dp: '' } },
+    );
+    act(() => result.current.toggleSpeaker('media_player.office'));
+    expect(result.current.selectedPlayerIds).toEqual(['media_player.office']);
+    rerender({ dp: 'media_player.kitchen' });
+    expect(result.current.selectedPlayerIds).toEqual(['media_player.office']);
+  });
+
   it('setShuffle writes to the selected speakers', async () => {
     vi.mocked(musicApi.getMediaPlayers).mockResolvedValue([player('media_player.kitchen')]);
     const { result } = renderHook(() =>
