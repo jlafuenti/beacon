@@ -1,5 +1,6 @@
 import { callHaService } from './ha-rest';
 import { Playlist } from '../types/music';
+import { isAddOn, getIngressBasePath } from '../utils/ha-env';
 
 /**
  * Music Assistant config entry id — the same constant
@@ -12,6 +13,18 @@ interface LibraryItem {
   uri: string;
   name: string;
   image: string | null;
+}
+
+/**
+ * Music Assistant returns its own covers as plain-http imageproxy URLs, which
+ * the browser blocks when Beacon is open over https. In add-on mode the
+ * add-on server fetches those covers (see server.js, Lafuenti fork); any
+ * other URL is used as is.
+ */
+function playlistImageUrl(image: string | null | undefined): string | null {
+  if (!image) return null;
+  const id = /^http:\/\/[^/]+\/imageproxy\/([0-9a-f]{64})(?:\?|$)/i.exec(image)?.[1];
+  return id && isAddOn() ? `${getIngressBasePath()}/beacon-music-art/${id}` : image;
 }
 
 /**
@@ -30,7 +43,7 @@ export async function fetchPlaylists(): Promise<Playlist[]> {
 
     const items = result?.service_response?.items;
     if (!items) return [];
-    return items.map((i) => ({ uri: i.uri, name: i.name, image: i.image ?? null }));
+    return items.map((i) => ({ uri: i.uri, name: i.name, image: playlistImageUrl(i.image) }));
   } catch {
     return [];
   }

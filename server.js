@@ -1079,7 +1079,67 @@ function handleMediaFile(req, res) {
   });
 }
 
+/* ------------------------------------------------------------------ */
+/*  Music Assistant cover art (Lafuenti fork). Its library returns     */
+/*  plain-http imageproxy URLs, which a browser blocks as mixed        */
+/*  content when Beacon is opened over https. Only imageproxy ids are  */
+/*  accepted, so this route cannot be used to fetch anything else.     */
+/* ------------------------------------------------------------------ */
+
+const MUSIC_ASSISTANT_URLS = process.env.MUSIC_ASSISTANT_URL
+  ? [process.env.MUSIC_ASSISTANT_URL]
+  : ['http://d5369777-music-assistant:8095', 'http://172.30.32.1:8095'];
+
+/** GET /beacon-music-art/<imageproxy id> — streams one cover from Music Assistant. */
+function handleMusicArt(req, res) {
+  const match = /^\/beacon-music-art\/([0-9a-f]{64})$/i.exec(req.url.split('?')[0]);
+  if (req.method !== 'GET' || !match) {
+    res.writeHead(404, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ error: 'Not found' }));
+    return;
+  }
+
+  const tryHost = (index, lastError) => {
+    if (res.destroyed) return;
+    if (index >= MUSIC_ASSISTANT_URLS.length) {
+      console.error('Music art error:', lastError);
+      res.writeHead(502, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Failed to load cover art' }));
+      return;
+    }
+    let settled = false;
+    const next = (error) => {
+      if (settled) return;
+      settled = true;
+      tryHost(index + 1, error);
+    };
+    const artReq = http.get(`${MUSIC_ASSISTANT_URLS[index]}/imageproxy/${match[1]}?size=0`, (artRes) => {
+      const type = artRes.headers['content-type'] || '';
+      if (artRes.statusCode !== 200 || !type.startsWith('image/')) {
+        artRes.resume();
+        next(`HTTP ${artRes.statusCode} ${type}`);
+        return;
+      }
+      settled = true;
+      res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'private, max-age=3600' });
+      artRes.on('error', () => res.destroy());
+      artRes.pipe(res);
+    });
+    artReq.setTimeout(10000, () => artReq.destroy(new Error('timed out')));
+    artReq.on('error', (err) => {
+      if (settled) res.destroy();
+      else next(err.message);
+    });
+  };
+  tryHost(0, null);
+}
+
 const server = http.createServer((req, res) => {
+  // Music Assistant cover art (Lafuenti fork)
+  if (req.url.startsWith('/beacon-music-art/')) {
+    handleMusicArt(req, res);
+    return;
+  }
   // Photo listing + image files (Lafuenti fork)
   if (req.url.startsWith('/beacon-action/photos')) {
     handlePhotosList(req, res);

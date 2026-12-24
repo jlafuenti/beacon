@@ -1,3 +1,9 @@
+# [1.40.0-lafuenti.27](https://github.com/jlafuenti/beacon/tree/lafuenti) (2026-12-24)
+
+### Bug Fixes
+
+* **music:** playlist covers load on an https page. Music Assistant returns its covers as plain-http links, which the browser blocks there; the add-on server now fetches them itself at `/beacon-music-art/<id>`, limited to Music Assistant's imageproxy
+
 # [1.40.0-lafuenti.26](https://github.com/jlafuenti/beacon/tree/lafuenti) (2026-12-22)
 
 ### Features
