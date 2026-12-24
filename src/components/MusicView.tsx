@@ -1,5 +1,6 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import { albumArtUrl } from '../utils/albumArt';
+import { useMediaPosition } from '../hooks/useMediaPosition';
 import {
   Play,
   Pause,
@@ -105,24 +106,7 @@ export function MusicView({
   const isPlaying = player?.state === 'playing';
   const canPlay = speakers.some((s) => s.selected);
 
-  // Track elapsed position locally for a smooth progress bar.
-  const [position, setPosition] = useState(player?.media_position ?? 0);
-  const animRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  useEffect(() => {
-    setPosition(player?.media_position ?? 0);
-  }, [player?.media_position]);
-
-  useEffect(() => {
-    if (animRef.current) clearInterval(animRef.current);
-    if (!isPlaying) return;
-    animRef.current = setInterval(() => {
-      setPosition((prev) => prev + 1);
-    }, 1000);
-    return () => {
-      if (animRef.current) clearInterval(animRef.current);
-    };
-  }, [isPlaying, player?.media_position]);
+  const position = useMediaPosition(player);
 
   // Empty state: no speakers configured in Settings → Integrations → Music.
   if (speakers.length === 0) {

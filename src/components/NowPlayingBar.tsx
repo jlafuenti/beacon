@@ -1,4 +1,3 @@
-import { useState, useEffect, useRef } from 'react';
 import {
   Play,
   Pause,
@@ -9,6 +8,7 @@ import {
 } from 'lucide-react';
 import { MediaPlayer } from '../types/music';
 import { albumArtUrl } from '../utils/albumArt';
+import { useMediaPosition } from '../hooks/useMediaPosition';
 import { useTranslation } from '../i18n';
 
 interface NowPlayingBarProps {
@@ -31,20 +31,7 @@ export function NowPlayingBar({
   onExpand,
 }: NowPlayingBarProps) {
   const { t } = useTranslation();
-  // Local progress tracking
-  const [position, setPosition] = useState(player?.media_position ?? 0);
-  const animRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  useEffect(() => {
-    setPosition(player?.media_position ?? 0);
-  }, [player?.media_position]);
-
-  useEffect(() => {
-    if (animRef.current) clearInterval(animRef.current);
-    if (player?.state !== 'playing') return;
-    animRef.current = setInterval(() => setPosition((prev) => prev + 1), 1000);
-    return () => { if (animRef.current) clearInterval(animRef.current); };
-  }, [player?.state, player?.media_position]);
+  const position = useMediaPosition(player);
 
   if (!player || (player.state !== 'playing' && player.state !== 'paused')) {
     return null;

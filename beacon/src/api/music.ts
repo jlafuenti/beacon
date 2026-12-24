@@ -21,6 +21,7 @@ export function parseMediaPlayer(entity: {
     media_content_id: attrs.media_content_id as string | undefined,
     media_duration: attrs.media_duration as number | undefined,
     media_position: attrs.media_position as number | undefined,
+    media_position_updated_at: attrs.media_position_updated_at as string | undefined,
     entity_picture: attrs.entity_picture as string | undefined,
     entity_picture_local: attrs.entity_picture_local as string | undefined,
     app_name: attrs.app_name as string | undefined,

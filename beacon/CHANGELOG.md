@@ -1,3 +1,9 @@
+# [1.40.0-lafuenti.28](https://github.com/jlafuenti/beacon/tree/lafuenti) (2026-12-24)
+
+### Bug Fixes
+
+* **music:** the elapsed time starts over with each song. When two songs in a row reported the same starting position, the second carried on from the first one's time (4:23 of 2:44). The time now comes from Home Assistant's `media_position` and `media_position_updated_at`, in the Music tab and the now-playing bar
+
 # [1.40.0-lafuenti.27](https://github.com/jlafuenti/beacon/tree/lafuenti) (2026-12-24)
 
 ### Bug Fixes

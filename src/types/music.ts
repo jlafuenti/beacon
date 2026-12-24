@@ -10,6 +10,8 @@ export interface MediaPlayer {
   media_content_id?: string;
   media_duration?: number;
   media_position?: number;
+  /** ISO time at which media_position was true. */
+  media_position_updated_at?: string;
   entity_picture?: string;
   /** HA's own proxy path for the art (relative, token-signed); loads where entity_picture's host does not. */
   entity_picture_local?: string;
